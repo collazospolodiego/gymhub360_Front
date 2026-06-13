@@ -1,0 +1,100 @@
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+.metric-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: v.$space-5;
+  display: flex;
+  align-items: flex-start;
+  gap: v.$space-4;
+  transition: box-shadow v.$transition-base, transform v.$transition-base;
+
+  &:hover {
+    box-shadow: v.$shadow-md;
+    transform: translateY(-1px);
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: v.$radius-lg;
+    @include m.flex-center;
+    flex-shrink: 0;
+
+    mat-icon {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: v.$text-xs;
+    font-weight: v.$font-semibold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: v.$space-1;
+  }
+
+  &__value {
+    font-size: v.$text-2xl;
+    font-weight: v.$font-bold;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+
+  &__change {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: v.$text-xs;
+    font-weight: v.$font-medium;
+    margin-top: v.$space-1;
+    color: var(--color-text-muted);
+
+    &.positive { color: var(--color-accent); }
+    &.negative { color: var(--color-danger); }
+  }
+
+  &__trend-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+
+  &__change-label {
+    color: var(--color-text-muted);
+    font-weight: v.$font-normal;
+  }
+
+  // Color variants
+  &--primary .metric-card__icon {
+    background: var(--color-primary-bg);
+    color: var(--color-primary);
+  }
+  &--accent .metric-card__icon {
+    background: var(--color-accent-bg);
+    color: var(--color-accent);
+  }
+  &--warning .metric-card__icon {
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+  }
+  &--danger .metric-card__icon {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+  }
+  &--info .metric-card__icon {
+    background: var(--color-info-bg);
+    color: var(--color-info);
+  }
+}

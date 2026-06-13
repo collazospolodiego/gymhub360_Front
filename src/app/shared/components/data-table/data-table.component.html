@@ -1,0 +1,75 @@
+@if (loading) {
+  <app-loader size="full" message="Cargando datos..." />
+} @else if (data.length === 0) {
+  <app-empty-state
+    [icon]="emptyIcon"
+    [title]="emptyTitle"
+    [description]="emptyDescription"
+    [actionLabel]="emptyActionLabel"
+    (action)="emptyAction.emit()"
+  />
+} @else {
+  <div class="data-table-wrapper">
+    <table
+      mat-table
+      [dataSource]="data"
+      matSort
+      (matSortChange)="onSortChange($event)"
+      class="data-table"
+    >
+      <!-- Checkbox column -->
+      @if (selectable) {
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef class="data-table__check-cell">
+            <mat-checkbox
+              [checked]="isAllSelected()"
+              [indeterminate]="selection.hasValue() && !isAllSelected()"
+              (change)="toggleAll()"
+              color="primary"
+            />
+          </th>
+          <td mat-cell *matCellDef="let row" class="data-table__check-cell">
+            <mat-checkbox
+              [checked]="selection.isSelected(row)"
+              (click)="$event.stopPropagation()"
+              (change)="selection.toggle(row); selectionChange.emit(selection.selected)"
+              color="primary"
+            />
+          </td>
+        </ng-container>
+      }
+
+      <!-- Dynamic columns -->
+      @for (col of columns; track col.key) {
+        <ng-container [matColumnDef]="col.key.toString()">
+          <th mat-header-cell *matHeaderCellDef
+            [mat-sort-header]="col.sortable ? col.key.toString() : ''"
+            [disabled]="!col.sortable"
+            [style.width]="col.width ?? 'auto'"
+            [class]="'align-' + (col.align ?? 'left')"
+          >
+            {{ col.label }}
+          </th>
+          <td mat-cell *matCellDef="let row"
+            [class]="'align-' + (col.align ?? 'left')"
+            (click)="onRowClick(row)"
+          >
+            @if (getColumnTemplate(col.key.toString()); as tmpl) {
+              <ng-container *ngTemplateOutlet="tmpl; context: { $implicit: row, value: getCellValue(row, col.key.toString()) }" />
+            } @else {
+              <span class="data-table__cell-text">{{ getCellValue(row, col.key.toString()) }}</span>
+            }
+          </td>
+        </ng-container>
+      }
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="data-table__row"
+        [class.data-table__row--selected]="selection.isSelected(row)"
+      ></tr>
+    </table>
+  </div>
+}

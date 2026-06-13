@@ -1,0 +1,141 @@
+<div class="auth-page">
+  <!-- Left panel — branding -->
+  <div class="auth-page__brand" aria-hidden="true">
+    <div class="auth-page__brand-content">
+      <div class="auth-page__logo">
+        <mat-icon>fitness_center</mat-icon>
+      </div>
+      <h1 class="auth-page__brand-title">GymHub360</h1>
+      <p class="auth-page__brand-subtitle">
+        La plataforma que conecta entrenadores y alumnos para alcanzar resultados extraordinarios.
+      </p>
+
+      <div class="auth-page__features">
+        @for (feat of features; track feat.icon) {
+          <div class="auth-page__feature">
+            <div class="auth-page__feature-icon">
+              <mat-icon>{{ feat.icon }}</mat-icon>
+            </div>
+            <div>
+              <p class="auth-page__feature-title">{{ feat.title }}</p>
+              <p class="auth-page__feature-desc">{{ feat.desc }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel — form -->
+  <div class="auth-page__form-panel">
+    <div class="auth-card">
+      <!-- Header -->
+      <div class="auth-card__header">
+        <div class="auth-card__logo-mobile">
+          <mat-icon>fitness_center</mat-icon>
+          <span>GymHub360</span>
+        </div>
+        <h2 class="auth-card__title">Bienvenido de vuelta</h2>
+        <p class="auth-card__subtitle">Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <!-- Error message -->
+      @if (error()) {
+        <div class="auth-card__error" role="alert">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ error() }}</span>
+        </div>
+      }
+
+      <!-- Form -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="auth-card__fields">
+          <!-- Email -->
+          <mat-form-field appearance="outline">
+            <mat-label>Correo electrónico</mat-label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              placeholder="tu@email.com"
+              autocomplete="email"
+            />
+            <mat-icon matPrefix>email</mat-icon>
+            @if (emailCtrl.errors?.['required'] && emailCtrl.touched) {
+              <mat-error>El correo es requerido</mat-error>
+            }
+            @if (emailCtrl.errors?.['email'] && emailCtrl.touched) {
+              <mat-error>Ingresa un correo válido</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Password -->
+          <mat-form-field appearance="outline">
+            <mat-label>Contraseña</mat-label>
+            <input
+              matInput
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+            />
+            <mat-icon matPrefix>lock</mat-icon>
+            <button
+              matSuffix
+              mat-icon-button
+              type="button"
+              (click)="showPassword.update(v => !v)"
+              [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            >
+              <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            @if (passwordCtrl.errors?.['required'] && passwordCtrl.touched) {
+              <mat-error>La contraseña es requerida</mat-error>
+            }
+            @if (passwordCtrl.errors?.['minlength'] && passwordCtrl.touched) {
+              <mat-error>Mínimo 6 caracteres</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Remember & forgot -->
+        <div class="auth-card__options">
+          <mat-checkbox formControlName="remember" color="primary">
+            Recordarme
+          </mat-checkbox>
+          <a [routerLink]="routes.FORGOT_PASSWORD" class="auth-card__link">
+            ¿Olvidaste tu contraseña?
+          </a>
+        </div>
+
+        <!-- Submit -->
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="auth-card__submit"
+          [disabled]="auth.isLoading()"
+        >
+          @if (auth.isLoading()) {
+            <ng-container>
+              <mat-spinner diameter="20" />
+              <span>Ingresando...</span>
+            </ng-container>
+          } @else {
+            <ng-container>
+              <mat-icon>login</mat-icon>
+              <span>Iniciar Sesión</span>
+            </ng-container>
+          }
+        </button>
+      </form>
+
+      <!-- Footer -->
+      <p class="auth-card__footer">
+        ¿No tienes cuenta?
+        <a [routerLink]="routes.REGISTER" class="auth-card__link auth-card__link--strong">
+          Regístrate gratis
+        </a>
+      </p>
+    </div>
+  </div>
+</div>

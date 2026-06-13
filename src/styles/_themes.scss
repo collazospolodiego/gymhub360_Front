@@ -1,0 +1,99 @@
+// ============================================================
+// GymHub360 Theme System — Light & Dark
+// ============================================================
+@use 'variables' as v;
+
+// ------ Light Theme ------
+[data-theme='light'],
+:root {
+  --color-bg-base:        #{v.$neutral-50};
+  --color-bg-surface:     #ffffff;
+  --color-bg-elevated:    #ffffff;
+  --color-bg-sunken:      #{v.$neutral-100};
+  --color-bg-overlay:     rgba(15, 23, 42, 0.5);
+
+  --color-border:         #{v.$neutral-200};
+  --color-border-strong:  #{v.$neutral-300};
+
+  --color-text-primary:   #{v.$neutral-900};
+  --color-text-secondary: #{v.$neutral-500};
+  --color-text-muted:     #{v.$neutral-400};
+  --color-text-inverse:   #ffffff;
+
+  --color-primary:        #{v.$brand-primary};
+  --color-primary-dark:   #{v.$brand-primary-dark};
+  --color-primary-light:  #{v.$brand-primary-light};
+  --color-primary-bg:     rgba(99, 102, 241, 0.08);
+  --color-primary-bg-hover: rgba(99, 102, 241, 0.12);
+
+  --color-accent:         #{v.$brand-accent};
+  --color-accent-bg:      rgba(16, 185, 129, 0.08);
+
+  --color-danger:         #{v.$brand-danger};
+  --color-danger-bg:      rgba(239, 68, 68, 0.08);
+
+  --color-warning:        #{v.$brand-warning};
+  --color-warning-bg:     rgba(245, 158, 11, 0.08);
+
+  --color-info:           #{v.$brand-info};
+  --color-info-bg:        rgba(59, 130, 246, 0.08);
+
+  --color-sidebar-bg:     #ffffff;
+  --color-sidebar-hover:  #{v.$neutral-100};
+  --color-sidebar-active: var(--color-primary-bg);
+  --color-sidebar-text:   #{v.$neutral-600};
+  --color-sidebar-active-text: var(--color-primary);
+
+  --shadow-card:          #{v.$shadow-sm};
+  --shadow-dropdown:      #{v.$shadow-lg};
+
+  --radius-card:          #{v.$radius-xl};
+  --radius-btn:           #{v.$radius-lg};
+}
+
+// ------ Dark Theme ------
+[data-theme='dark'] {
+  --color-bg-base:        #{v.$neutral-950};
+  --color-bg-surface:     #{v.$neutral-900};
+  --color-bg-elevated:    #{v.$neutral-800};
+  --color-bg-sunken:      #{v.$neutral-950};
+  --color-bg-overlay:     rgba(0, 0, 0, 0.6);
+
+  --color-border:         #{v.$neutral-800};
+  --color-border-strong:  #{v.$neutral-700};
+
+  --color-text-primary:   #{v.$neutral-50};
+  --color-text-secondary: #{v.$neutral-400};
+  --color-text-muted:     #{v.$neutral-500};
+  --color-text-inverse:   #{v.$neutral-900};
+
+  --color-primary:        #{v.$brand-primary-light};
+  --color-primary-dark:   #{v.$brand-primary};
+  --color-primary-light:  #{v.$brand-primary-light};
+  --color-primary-bg:     rgba(99, 102, 241, 0.15);
+  --color-primary-bg-hover: rgba(99, 102, 241, 0.22);
+
+  --color-accent:         #{v.$brand-accent};
+  --color-accent-bg:      rgba(16, 185, 129, 0.12);
+
+  --color-danger:         #f87171;
+  --color-danger-bg:      rgba(239, 68, 68, 0.12);
+
+  --color-warning:        #fbbf24;
+  --color-warning-bg:     rgba(245, 158, 11, 0.12);
+
+  --color-info:           #60a5fa;
+  --color-info-bg:        rgba(59, 130, 246, 0.12);
+
+  --color-sidebar-bg:     #{v.$neutral-900};
+  --color-sidebar-hover:  #{v.$neutral-800};
+  --color-sidebar-active: var(--color-primary-bg);
+  --color-sidebar-text:   #{v.$neutral-400};
+  --color-sidebar-active-text: var(--color-primary);
+
+  --shadow-card:          0 1px 3px 0 rgba(0,0,0,0.4);
+  --shadow-dropdown:      0 10px 40px -4px rgba(0,0,0,0.5);
+
+  --radius-card:          #{v.$radius-xl};
+  --radius-btn:           #{v.$radius-lg};
+}

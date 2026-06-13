@@ -1,0 +1,127 @@
+<div class="dashboard-layout" [class.sidebar-collapsed]="sidebar.collapsed()">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" [class.sidebar--collapsed]="sidebar.collapsed()">
+    <!-- Brand -->
+    <div class="sidebar__brand">
+      <div class="sidebar__logo">
+        <mat-icon>fitness_center</mat-icon>
+      </div>
+      <span class="sidebar__brand-name">GymHub360</span>
+    </div>
+
+    <mat-divider />
+
+    <!-- Navigation -->
+    <nav class="sidebar__nav" role="navigation">
+      @for (item of menuItems(); track item.route) {
+        <a
+          class="sidebar__nav-item"
+          [routerLink]="item.route"
+          routerLinkActive="sidebar__nav-item--active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+          [matTooltip]="sidebar.collapsed() ? item.label : ''"
+          matTooltipPosition="right"
+          (click)="sidebar.closeMobile()"
+        >
+          <mat-icon class="sidebar__nav-icon">{{ item.icon }}</mat-icon>
+          <span class="sidebar__nav-label">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <!-- User footer -->
+    <div class="sidebar__footer">
+      <mat-divider />
+      <div class="sidebar__user" [matMenuTriggerFor]="userMenu">
+        <div class="sidebar__avatar">{{ userInitials() }}</div>
+        <div class="sidebar__user-info">
+          <span class="sidebar__user-name">{{ userDisplayName() }}</span>
+          <span class="sidebar__user-role">{{ auth.userRole() }}</span>
+        </div>
+        <mat-icon class="sidebar__user-chevron">expand_more</mat-icon>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN AREA ===== -->
+  <div class="main-area">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header__left">
+        <button
+          mat-icon-button
+          class="header__menu-btn"
+          (click)="sidebar.toggle()"
+          aria-label="Toggle sidebar"
+        >
+          <mat-icon>{{ sidebar.collapsed() ? 'menu_open' : 'menu' }}</mat-icon>
+        </button>
+      </div>
+
+      <div class="header__right">
+        <!-- Theme toggle -->
+        <button
+          mat-icon-button
+          (click)="theme.toggle()"
+          [matTooltip]="theme.isDarkMode() ? 'Modo claro' : 'Modo oscuro'"
+        >
+          <mat-icon>{{ theme.isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+
+        <!-- Notifications -->
+        <button
+          mat-icon-button
+          [routerLink]="'/dashboard/notifications'"
+          matTooltip="Notificaciones"
+        >
+          <mat-icon [matBadge]="'3'" matBadgeColor="warn" matBadgeSize="small">
+            notifications
+          </mat-icon>
+        </button>
+
+        <!-- User menu -->
+        <button
+          mat-button
+          class="header__user-btn"
+          [matMenuTriggerFor]="userMenu"
+        >
+          <div class="header__avatar">{{ userInitials() }}</div>
+          <span class="header__user-name">{{ userDisplayName() }}</span>
+          <mat-icon>expand_more</mat-icon>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<!-- User dropdown menu -->
+<mat-menu #userMenu="matMenu" class="user-menu" xPosition="before">
+  <div class="user-menu__header">
+    <div class="user-menu__avatar">{{ userInitials() }}</div>
+    <div>
+      <div class="user-menu__name">{{ userDisplayName() }}</div>
+      <div class="user-menu__email">{{ auth.currentUser()?.email }}</div>
+    </div>
+  </div>
+  <mat-divider />
+  <button mat-menu-item [routerLink]="'/dashboard/profile'">
+    <mat-icon>person</mat-icon>
+    <span>Mi Perfil</span>
+  </button>
+  <button mat-menu-item [routerLink]="'/dashboard/notifications'">
+    <mat-icon>notifications</mat-icon>
+    <span>Notificaciones</span>
+  </button>
+  <mat-divider />
+  <button mat-menu-item (click)="onLogout()">
+    <mat-icon color="warn">logout</mat-icon>
+    <span style="color: var(--color-danger)">Cerrar Sesión</span>
+  </button>
+</mat-menu>

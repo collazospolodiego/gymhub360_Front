@@ -1,0 +1,60 @@
+<div class="page-container">
+  <app-page-header title="Planes" subtitle="Gestiona los planes de suscripción disponibles.">
+    <button mat-raised-button color="primary">
+      <mat-icon>add</mat-icon>
+      Nuevo Plan
+    </button>
+  </app-page-header>
+
+  <div class="plans__grid">
+    @for (plan of plans(); track plan.id) {
+      <div class="plan-card" [class.plan-card--popular]="plan.isPopular">
+
+        @if (plan.isPopular) {
+          <div class="plan-card__popular-badge">
+            <mat-icon>star</mat-icon>
+            Más Popular
+          </div>
+        }
+
+        <div class="plan-card__header">
+          <h3 class="plan-card__name">{{ plan.name }}</h3>
+          <p class="plan-card__desc">{{ plan.description }}</p>
+        </div>
+
+        <div class="plan-card__price">
+          <span class="plan-card__currency">{{ plan.currency }}</span>
+          <span class="plan-card__amount">{{ plan.price }}</span>
+          <span class="plan-card__interval">{{ getIntervalLabel(plan.interval) }}</span>
+        </div>
+
+        @if (plan.trialDays > 0) {
+          <p class="plan-card__trial">{{ plan.trialDays }} días de prueba gratis</p>
+        }
+
+        <ul class="plan-card__features">
+          @for (feature of plan.features; track feature.key) {
+            <li class="plan-feature" [class.plan-feature--disabled]="!feature.included">
+              <mat-icon>{{ feature.included ? 'check_circle' : 'cancel' }}</mat-icon>
+              <span>
+                {{ feature.label }}
+                @if (feature.limit) { <span class="plan-feature__limit">(máx. {{ feature.limit }})</span> }
+              </span>
+            </li>
+          }
+        </ul>
+
+        <div class="plan-card__actions">
+          <button
+            mat-raised-button
+            [color]="plan.isPopular ? 'primary' : ''"
+            class="w-full"
+          >
+            {{ plan.isPopular ? 'Elegir Plan' : 'Seleccionar' }}
+          </button>
+          <button mat-button>Editar</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,91 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+.profile {
+  &__layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: v.$space-6;
+    align-items: start;
+
+    @media (max-width: v.$bp-lg) { grid-template-columns: 1fr; }
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-4;
+  }
+
+  &__avatar-card {
+    text-align: center;
+
+    app-avatar { margin: 0 auto v.$space-4; }
+  }
+
+  &__name {
+    font-size: v.$text-xl;
+    font-weight: v.$font-bold;
+    color: var(--color-text-primary);
+    margin: 0 0 v.$space-1;
+  }
+
+  &__email {
+    font-size: v.$text-sm;
+    color: var(--color-text-secondary);
+    margin-bottom: v.$space-3;
+  }
+
+  &__role-badge {
+    display: inline-block;
+    padding: 2px v.$space-3;
+    background: var(--color-primary-bg);
+    color: var(--color-primary);
+    border-radius: v.$radius-full;
+    font-size: v.$text-xs;
+    font-weight: v.$font-semibold;
+  }
+
+  &__section-title {
+    font-size: v.$text-sm;
+    font-weight: v.$font-semibold;
+    color: var(--color-text-primary);
+    margin: 0 0 v.$space-3;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-2;
+    padding: v.$space-6;
+  }
+
+  &__form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: v.$space-3;
+
+    @media (max-width: v.$bp-sm) { grid-template-columns: 1fr; }
+  }
+
+  &__form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: v.$space-4;
+  }
+}
+
+.theme-toggle {
+  @include m.flex-between;
+  gap: v.$space-3;
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: v.$space-2;
+    font-size: v.$text-sm;
+    color: var(--color-text-primary);
+
+    mat-icon { color: var(--color-text-secondary); }
+  }
+}

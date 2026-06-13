@@ -1,0 +1,140 @@
+// ============================================================
+// GymHub360 Global Styles — Angular Material M3 + Custom Design System
+// ============================================================
+@use '@angular/material' as mat;
+@use 'styles/variables' as v;
+@use 'styles/themes';
+@use 'styles/typography';
+@use 'styles/utilities';
+@use 'styles/material-overrides';
+
+// ---- Angular Material M3 Theme ----
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$violet-palette,
+      tertiary: mat.$green-palette,
+    ),
+    typography: 'Inter',
+    density: 0,
+  ));
+}
+
+// Dark color scheme support
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+// ============================================================
+// Global Reset & Base
+// ============================================================
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: v.$font-sans;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color v.$transition-base, color v.$transition-base;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color v.$transition-fast;
+  &:hover { color: var(--color-primary-dark); }
+}
+
+img, svg { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; font-size: inherit; }
+
+// ============================================================
+// Layout Primitives
+// ============================================================
+.page-container {
+  padding: v.$space-6;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+
+  @media (max-width: v.$bp-md) { padding: v.$space-4; }
+  @media (max-width: v.$bp-sm) { padding: v.$space-3; }
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: v.$space-6;
+  gap: v.$space-4;
+  flex-wrap: wrap;
+
+  &__info {}
+  &__title {
+    font-size: v.$text-2xl;
+    font-weight: v.$font-bold;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+  &__subtitle {
+    font-size: v.$text-sm;
+    color: var(--color-text-secondary);
+    margin-top: v.$space-1;
+  }
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+    flex-shrink: 0;
+  }
+}
+
+.card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: v.$space-6;
+  transition: box-shadow v.$transition-base;
+
+  &:hover { box-shadow: v.$shadow-md; }
+  &--compact { padding: v.$space-4; }
+  &--flush   { padding: 0; overflow: hidden; }
+}
+
+.grid {
+  display: grid;
+  gap: v.$space-6;
+
+  &--cols-1 { grid-template-columns: 1fr; }
+  &--cols-2 { grid-template-columns: repeat(2, 1fr); }
+  &--cols-3 { grid-template-columns: repeat(3, 1fr); }
+  &--cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  @media (max-width: v.$bp-lg) {
+    &--cols-3, &--cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: v.$bp-sm) {
+    &--cols-2, &--cols-3, &--cols-4 { grid-template-columns: 1fr; }
+  }
+}
+
+// ============================================================
+// Route Transition Animation
+// ============================================================
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.route-animate {
+  animation: fade-in 200ms ease forwards;
+}

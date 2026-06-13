@@ -1,0 +1,119 @@
+<div class="page-container">
+  <app-page-header title="Mi Perfil" subtitle="Gestiona tu información personal y preferencias." />
+
+  <div class="profile__layout">
+    <!-- Left — avatar card -->
+    <div class="profile__sidebar">
+      <div class="card profile__avatar-card">
+        <app-avatar [name]="userDisplayName" size="xl" class="d-block mx-auto" />
+        <h3 class="profile__name">{{ userDisplayName }}</h3>
+        <p class="profile__email">{{ auth.currentUser()?.email }}</p>
+        <span class="profile__role-badge">{{ auth.userRole() }}</span>
+
+        <mat-divider style="margin: 16px 0" />
+
+        <button mat-stroked-button class="w-full">
+          <mat-icon>photo_camera</mat-icon>
+          Cambiar Foto
+        </button>
+      </div>
+
+      <!-- Theme preference -->
+      <div class="card">
+        <h4 class="profile__section-title">Apariencia</h4>
+        <div class="theme-toggle">
+          <div class="theme-toggle__info">
+            <mat-icon>{{ theme.isDarkMode() ? 'dark_mode' : 'light_mode' }}</mat-icon>
+            <span>{{ theme.isDarkMode() ? 'Modo Oscuro' : 'Modo Claro' }}</span>
+          </div>
+          <button mat-icon-button (click)="theme.toggle()">
+            <mat-icon>sync</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right — forms -->
+    <div class="profile__main">
+      <mat-tab-group>
+
+        <!-- Tab: Info personal -->
+        <mat-tab label="Información Personal">
+          <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="profile__form">
+            <div class="profile__form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Nombre</mat-label>
+                <input matInput formControlName="firstName" />
+                <mat-icon matPrefix>person</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Apellido</mat-label>
+                <input matInput formControlName="lastName" />
+                <mat-icon matPrefix>person</mat-icon>
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Correo electrónico</mat-label>
+              <input matInput type="email" formControlName="email" />
+              <mat-icon matPrefix>email</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Teléfono</mat-label>
+              <input matInput formControlName="phone" type="tel" />
+              <mat-icon matPrefix>phone</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Biografía</mat-label>
+              <textarea matInput formControlName="bio" rows="4" placeholder="Cuéntanos sobre ti..."></textarea>
+            </mat-form-field>
+
+            <div class="profile__form-actions">
+              <button mat-raised-button color="primary" type="submit" [disabled]="saving()">
+                <mat-icon>save</mat-icon>
+                {{ saving() ? 'Guardando...' : 'Guardar Cambios' }}
+              </button>
+            </div>
+          </form>
+        </mat-tab>
+
+        <!-- Tab: Seguridad -->
+        <mat-tab label="Seguridad">
+          <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="profile__form">
+            <mat-form-field appearance="outline">
+              <mat-label>Contraseña actual</mat-label>
+              <input matInput type="password" formControlName="currentPassword" />
+              <mat-icon matPrefix>lock</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Nueva contraseña</mat-label>
+              <input matInput type="password" formControlName="newPassword" />
+              <mat-icon matPrefix>lock_outline</mat-icon>
+              @if (passwordForm.get('newPassword')?.errors?.['minlength'] && passwordForm.get('newPassword')?.touched) {
+                <mat-error>Mínimo 8 caracteres</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Confirmar contraseña</mat-label>
+              <input matInput type="password" formControlName="newPasswordConfirm" />
+              <mat-icon matPrefix>lock_outline</mat-icon>
+            </mat-form-field>
+
+            <div class="profile__form-actions">
+              <button mat-raised-button color="primary" type="submit" [disabled]="passwordForm.invalid || saving()">
+                <mat-icon>security</mat-icon>
+                {{ saving() ? 'Guardando...' : 'Cambiar Contraseña' }}
+              </button>
+            </div>
+          </form>
+        </mat-tab>
+
+      </mat-tab-group>
+    </div>
+  </div>
+</div>

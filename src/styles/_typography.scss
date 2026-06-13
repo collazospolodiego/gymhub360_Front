@@ -1,0 +1,92 @@
+// ============================================================
+// GymHub360 Typography System
+// ============================================================
+@use 'variables' as v;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html {
+  font-family: v.$font-sans;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// Heading styles
+h1, .h1 {
+  font-size: v.$text-4xl;
+  font-weight: v.$font-bold;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+h2, .h2 {
+  font-size: v.$text-3xl;
+  font-weight: v.$font-bold;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+h3, .h3 {
+  font-size: v.$text-2xl;
+  font-weight: v.$font-semibold;
+  line-height: 1.3;
+}
+
+h4, .h4 {
+  font-size: v.$text-xl;
+  font-weight: v.$font-semibold;
+  line-height: 1.35;
+}
+
+h5, .h5 {
+  font-size: v.$text-lg;
+  font-weight: v.$font-semibold;
+}
+
+h6, .h6 {
+  font-size: v.$text-base;
+  font-weight: v.$font-semibold;
+}
+
+// Utility text classes
+.text-xs    { font-size: v.$text-xs; }
+.text-sm    { font-size: v.$text-sm; }
+.text-base  { font-size: v.$text-base; }
+.text-lg    { font-size: v.$text-lg; }
+.text-xl    { font-size: v.$text-xl; }
+
+.text-primary   { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted     { color: var(--color-text-muted); }
+.text-brand     { color: var(--color-primary); }
+.text-accent    { color: var(--color-accent); }
+.text-danger    { color: var(--color-danger); }
+.text-warning   { color: var(--color-warning); }
+
+.font-normal   { font-weight: v.$font-normal; }
+.font-medium   { font-weight: v.$font-medium; }
+.font-semibold { font-weight: v.$font-semibold; }
+.font-bold     { font-weight: v.$font-bold; }
+
+// Label / caption
+.label {
+  font-size: v.$text-xs;
+  font-weight: v.$font-semibold;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.caption {
+  font-size: v.$text-xs;
+  color: var(--color-text-secondary);
+}
+
+// Code
+code, pre {
+  font-family: v.$font-mono;
+  font-size: v.$text-sm;
+}

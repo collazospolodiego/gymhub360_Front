@@ -1,0 +1,14 @@
+@use '../../../styles/variables' as v;
+
+.payments {
+  &__toolbar {
+    padding: v.$space-4 v.$space-5;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__amount {
+    font-weight: v.$font-semibold;
+    color: var(--color-text-primary);
+    font-size: v.$text-sm;
+  }
+}

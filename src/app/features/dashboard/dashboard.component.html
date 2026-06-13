@@ -1,0 +1,121 @@
+<div class="page-container dashboard">
+
+  <!-- Header -->
+  <app-page-header
+    [title]="greeting() + ', ' + (auth.currentUser()?.firstName ?? '') + ' 👋'"
+    [subtitle]="'Aquí está el resumen de tu actividad reciente.'"
+  >
+    <button mat-stroked-button>
+      <mat-icon>download</mat-icon>
+      Exportar
+    </button>
+  </app-page-header>
+
+  <!-- KPI Metrics Grid -->
+  <div class="dashboard__metrics" [class]="'dashboard__metrics--' + (auth.userRole()?.toLowerCase() ?? '')">
+    @for (metric of metrics(); track metric.label) {
+      <app-card-metric [metric]="metric" />
+    }
+  </div>
+
+  <!-- Dashboard body — 2 columns -->
+  <div class="dashboard__body">
+
+    <!-- Recent Activity -->
+    <div class="card dashboard__activity">
+      <div class="dashboard__section-header">
+        <h3 class="dashboard__section-title">Actividad Reciente</h3>
+        <button mat-button color="primary">Ver todo</button>
+      </div>
+
+      <div class="activity-list">
+        @for (item of recentActivity; track item.text) {
+          <div class="activity-item">
+            <div class="activity-item__icon activity-item__icon--{{ item.type }}">
+              <mat-icon>{{ item.icon }}</mat-icon>
+            </div>
+            <div class="activity-item__content">
+              <p class="activity-item__text">{{ item.text }}</p>
+              <span class="activity-item__time">{{ item.time }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="dashboard__right">
+
+      <!-- Upcoming Classes (Trainer / Student) -->
+      @if (auth.isTrainer() || auth.isStudent()) {
+        <div class="card dashboard__classes">
+          <div class="dashboard__section-header">
+            <h3 class="dashboard__section-title">Próximas Clases</h3>
+            <button mat-button color="primary" routerLink="/dashboard/classes">Ver todas</button>
+          </div>
+
+          <div class="class-list">
+            @for (cls of upcomingClasses; track cls.name) {
+              <div class="class-item">
+                <div class="class-item__info">
+                  <p class="class-item__name">{{ cls.name }}</p>
+                  <p class="class-item__time">
+                    <mat-icon>schedule</mat-icon>
+                    {{ cls.time }}
+                  </p>
+                </div>
+                <div class="class-item__enrollment">
+                  <p class="class-item__count">{{ cls.enrolled }} / {{ cls.max }}</p>
+                  <mat-progress-bar
+                    mode="determinate"
+                    [value]="getEnrollmentPercent(cls.enrolled, cls.max)"
+                    [color]="getEnrollmentPercent(cls.enrolled, cls.max) > 80 ? 'warn' : 'primary'"
+                  />
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Quick Actions -->
+      <div class="card dashboard__quick-actions">
+        <h3 class="dashboard__section-title" style="margin-bottom: 16px">Acciones Rápidas</h3>
+        <div class="quick-actions-grid">
+          @if (auth.isTrainer()) {
+            @for (action of trainerQuickActions; track action.label) {
+              <a class="quick-action" [routerLink]="action.route">
+                <div class="quick-action__icon quick-action__icon--{{ action.color }}">
+                  <mat-icon>{{ action.icon }}</mat-icon>
+                </div>
+                <span class="quick-action__label">{{ action.label }}</span>
+              </a>
+            }
+          }
+          @if (auth.isSuperAdmin()) {
+            @for (action of adminQuickActions; track action.label) {
+              <a class="quick-action" [routerLink]="action.route">
+                <div class="quick-action__icon quick-action__icon--{{ action.color }}">
+                  <mat-icon>{{ action.icon }}</mat-icon>
+                </div>
+                <span class="quick-action__label">{{ action.label }}</span>
+              </a>
+            }
+          }
+          @if (auth.isStudent()) {
+            @for (action of studentQuickActions; track action.label) {
+              <a class="quick-action" [routerLink]="action.route">
+                <div class="quick-action__icon quick-action__icon--{{ action.color }}">
+                  <mat-icon>{{ action.icon }}</mat-icon>
+                </div>
+                <span class="quick-action__label">{{ action.label }}</span>
+              </a>
+            }
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,114 @@
+<div class="page-container">
+  <app-page-header title="Alumnos" subtitle="Gestiona todos tus alumnos activos.">
+    <button mat-raised-button color="primary">
+      <mat-icon>person_add</mat-icon>
+      Nuevo Alumno
+    </button>
+  </app-page-header>
+
+  <!-- Stats -->
+  <div class="students__stats">
+    <div class="stat-pill stat-pill--success">
+      <mat-icon>check_circle</mat-icon>
+      <span>4 Activos</span>
+    </div>
+    <div class="stat-pill stat-pill--warning">
+      <mat-icon>pending</mat-icon>
+      <span>1 Pendiente</span>
+    </div>
+    <div class="stat-pill stat-pill--danger">
+      <mat-icon>cancel</mat-icon>
+      <span>1 Expirado</span>
+    </div>
+  </div>
+
+  <!-- Table card -->
+  <div class="card card--flush">
+    <div class="students__toolbar">
+      <app-search-bar
+        placeholder="Buscar alumno..."
+        (searched)="onSearch($event)"
+      />
+    </div>
+
+    <app-data-table
+      [columns]="columns"
+      [data]="students()"
+      [loading]="loading()"
+      emptyIcon="people"
+      emptyTitle="Sin alumnos"
+      emptyDescription="Agrega tu primer alumno para comenzar a gestionar sus entrenamientos."
+      emptyActionLabel="Agregar alumno"
+    >
+
+      <!-- Alumno cell — avatar + name -->
+      <ng-template appTableCell="firstName" let-row>
+        <div class="student-cell">
+          <app-avatar [name]="row.firstName + ' ' + row.lastName" size="sm" />
+          <div class="student-cell__info">
+            <p class="student-cell__name">{{ row.firstName }} {{ row.lastName }}</p>
+            <p class="student-cell__phone">{{ row.phone }}</p>
+          </div>
+        </div>
+      </ng-template>
+
+      <!-- Objetivo -->
+      <ng-template appTableCell="fitnessGoal" let-row>
+        <span class="text-secondary text-sm">{{ getGoalLabel(row.fitnessGoal) }}</span>
+      </ng-template>
+
+      <!-- Nivel -->
+      <ng-template appTableCell="fitnessLevel" let-row>
+        <app-status-badge
+          [label]="getLevelLabel(row.fitnessLevel)"
+          [variant]="row.fitnessLevel === 'advanced' ? 'primary' : row.fitnessLevel === 'intermediate' ? 'info' : 'neutral'"
+          [dot]="false"
+        />
+      </ng-template>
+
+      <!-- Membresía -->
+      <ng-template appTableCell="subscriptionStatus" let-row>
+        <app-status-badge
+          [label]="getSubscriptionLabel(row.subscriptionStatus)"
+          [variant]="getSubscriptionBadge(row.subscriptionStatus)"
+        />
+      </ng-template>
+
+      <!-- Fecha -->
+      <ng-template appTableCell="joinDate" let-row>
+        <span class="text-secondary text-sm">{{ row.joinDate | date:'dd/MM/yyyy' }}</span>
+      </ng-template>
+
+      <!-- Actions -->
+      <ng-template appTableCell="actions" let-row>
+        <button mat-icon-button [matMenuTriggerFor]="rowMenu" (click)="$event.stopPropagation()">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #rowMenu="matMenu">
+          <button mat-menu-item>
+            <mat-icon>visibility</mat-icon>
+            <span>Ver perfil</span>
+          </button>
+          <button mat-menu-item>
+            <mat-icon>fitness_center</mat-icon>
+            <span>Ver rutinas</span>
+          </button>
+          <button mat-menu-item>
+            <mat-icon>restaurant</mat-icon>
+            <span>Ver dietas</span>
+          </button>
+          <button mat-menu-item>
+            <mat-icon>edit</mat-icon>
+            <span>Editar</span>
+          </button>
+          <mat-divider />
+          <button mat-menu-item (click)="onDeleteStudent(row)">
+            <mat-icon color="warn">delete</mat-icon>
+            <span style="color:var(--color-danger)">Eliminar</span>
+          </button>
+        </mat-menu>
+      </ng-template>
+
+    </app-data-table>
+  </div>
+</div>

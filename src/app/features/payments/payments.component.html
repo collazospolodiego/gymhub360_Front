@@ -1,0 +1,66 @@
+<div class="page-container">
+  <app-page-header title="Pagos" subtitle="Historial y gestión de cobros.">
+    <button mat-stroked-button>
+      <mat-icon>download</mat-icon>
+      Exportar
+    </button>
+    <button mat-raised-button color="primary">
+      <mat-icon>add</mat-icon>
+      Registrar Pago
+    </button>
+  </app-page-header>
+
+  <!-- Metrics -->
+  <div class="grid grid--cols-4" style="margin-bottom: 24px">
+    @for (m of metrics; track m.label) {
+      <app-card-metric [metric]="m" />
+    }
+  </div>
+
+  <!-- Table -->
+  <div class="card card--flush">
+    <div class="payments__toolbar">
+      <app-search-bar placeholder="Buscar por alumno..." (searched)="search.set($event)" />
+    </div>
+
+    <app-data-table
+      [columns]="columns"
+      [data]="filtered()"
+      emptyIcon="payments"
+      emptyTitle="Sin pagos"
+      emptyDescription="No hay registros de pagos aún."
+    >
+      <ng-template appTableCell="amount" let-row>
+        <span class="payments__amount">{{ row.currency }} {{ row.amount | number:'1.2-2' }}</span>
+      </ng-template>
+
+      <ng-template appTableCell="method" let-row>
+        <span class="text-secondary text-sm">{{ getMethodLabel(row.method) }}</span>
+      </ng-template>
+
+      <ng-template appTableCell="status" let-row>
+        <app-status-badge
+          [label]="getStatusLabel(row.status)"
+          [variant]="getStatusVariant(row.status)"
+        />
+      </ng-template>
+
+      <ng-template appTableCell="dueDate" let-row>
+        <span class="text-secondary text-sm">{{ row.dueDate | date:'dd/MM/yyyy' }}</span>
+      </ng-template>
+
+      <ng-template appTableCell="actions" let-row>
+        <button mat-icon-button [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item><mat-icon>receipt</mat-icon><span>Ver recibo</span></button>
+          <button mat-menu-item><mat-icon>edit</mat-icon><span>Editar</span></button>
+          @if (row.status === 'pending') {
+            <button mat-menu-item><mat-icon>check_circle</mat-icon><span>Marcar pagado</span></button>
+          }
+        </mat-menu>
+      </ng-template>
+    </app-data-table>
+  </div>
+</div>

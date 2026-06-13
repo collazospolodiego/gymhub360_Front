@@ -1,0 +1,88 @@
+<div class="page-container">
+  <app-page-header title="Ejercicios" subtitle="Biblioteca de ejercicios para tus rutinas.">
+    <button mat-raised-button color="primary">
+      <mat-icon>add</mat-icon>
+      Nuevo Ejercicio
+    </button>
+  </app-page-header>
+
+  <!-- Filters -->
+  <div class="exercises__filters">
+    <app-search-bar placeholder="Buscar ejercicio..." (searched)="search.set($event)" />
+
+    <div class="muscle-filters">
+      @for (f of muscleFilters; track f.key) {
+        <button
+          mat-stroked-button
+          class="muscle-filter-btn"
+          [class.active]="activeFilter() === f.key"
+          (click)="activeFilter.set(f.key)"
+        >
+          {{ f.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Results count -->
+  <p class="exercises__count">
+    {{ filtered().length }} ejercicio{{ filtered().length !== 1 ? 's' : '' }}
+  </p>
+
+  <!-- Grid -->
+  @if (filtered().length > 0) {
+    <div class="exercises__grid">
+      @for (ex of filtered(); track ex.id) {
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div class="exercise-card__icon">
+              <mat-icon>sports_gymnastics</mat-icon>
+            </div>
+            <div class="exercise-card__meta">
+              <app-status-badge
+                [label]="getDifficultyLabel(ex.difficulty)"
+                [variant]="getDifficultyVariant(ex.difficulty)"
+                [dot]="false"
+              />
+              @if (!ex.isPublic) {
+                <app-status-badge label="Privado" variant="neutral" [dot]="false" />
+              }
+            </div>
+          </div>
+
+          <h4 class="exercise-card__name">{{ ex.name }}</h4>
+          <p class="exercise-card__desc">{{ ex.description }}</p>
+
+          <div class="exercise-card__muscles">
+            @for (m of ex.muscleGroups.slice(0, 3); track m) {
+              <span class="muscle-chip">{{ getMuscleLabel(m) }}</span>
+            }
+          </div>
+
+          <div class="exercise-card__equipment">
+            <mat-icon>fitness_center</mat-icon>
+            <span>{{ ex.equipment.join(', ') }}</span>
+          </div>
+
+          <div class="exercise-card__actions">
+            <button mat-button color="primary">
+              <mat-icon>edit</mat-icon>
+              Editar
+            </button>
+            <button mat-button>
+              <mat-icon>add</mat-icon>
+              Usar
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <app-empty-state
+      icon="sports_gymnastics"
+      title="Sin ejercicios"
+      description="No se encontraron ejercicios con los filtros aplicados."
+      actionLabel="Crear ejercicio"
+    />
+  }
+</div>

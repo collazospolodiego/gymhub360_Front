@@ -1,0 +1,70 @@
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: v.$radius-full;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: white;
+  font-weight: v.$font-semibold;
+  flex-shrink: 0;
+  overflow: visible;
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: v.$radius-full;
+  }
+
+  &__initials {
+    line-height: 1;
+    user-select: none;
+  }
+
+  &__status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border-radius: v.$radius-full;
+    background: var(--color-danger);
+    border: 2px solid var(--color-bg-surface);
+
+    &--online { background: var(--color-accent); }
+  }
+
+  // Size variants
+  &--xs {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+    .avatar__status { width: 7px; height: 7px; bottom: -1px; right: -1px; }
+  }
+  &--sm {
+    width: 32px;
+    height: 32px;
+    font-size: v.$text-xs;
+    .avatar__status { width: 8px; height: 8px; }
+  }
+  &--md {
+    width: 40px;
+    height: 40px;
+    font-size: v.$text-sm;
+    .avatar__status { width: 10px; height: 10px; }
+  }
+  &--lg {
+    width: 48px;
+    height: 48px;
+    font-size: v.$text-base;
+    .avatar__status { width: 12px; height: 12px; }
+  }
+  &--xl {
+    width: 64px;
+    height: 64px;
+    font-size: v.$text-xl;
+    .avatar__status { width: 14px; height: 14px; }
+  }
+}
